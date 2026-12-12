@@ -1,0 +1,10 @@
+.git
+.github
+.wrangler
+.DS_Store
+node_modules
+test
+worker
+.env
+.env.*
+*.log

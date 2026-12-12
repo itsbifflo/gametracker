@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>GameTracker by Bifflo</title>
+    <meta name="description" content="A lightweight, private, local-first, and 100% free game tracker.">
+    <meta name="author" content="Bifflo">
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="canonical" href="https://gametracker.bifflo.com/">
+
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GameTracker by Bifflo">
+    <meta property="og:title" content="GameTracker by Bifflo">
+    <meta property="og:description" content="A lightweight, private, local-first, and 100% free game tracker.">
+    <meta property="og:url" content="https://gametracker.bifflo.com/">
+    <meta property="og:image" content="https://gametracker.bifflo.com/assets/preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="GameTracker by Bifflo preview">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GameTracker by Bifflo">
+    <meta name="twitter:description" content="A lightweight, private, local-first, and 100% free game tracker.">
+    <meta name="twitter:image" content="https://gametracker.bifflo.com/assets/preview.png">
+    <meta name="twitter:image:alt" content="GameTracker by Bifflo preview">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+    <meta name="theme-color" content="#0f100d">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/version.js"></script>
+    <script src="config.js"></script>
+    <script src="js/startup.js"></script>
+</head>
+<body>
+    <noscript>
+        <div class="error-state no-js-state">
+            <span translate="no" class="material-symbols-rounded notranslate error-icon" aria-hidden="true">error</span>
+            <p>Enable JavaScript to use GameTracker.</p>
+        </div>
+    </noscript>
+
+    <div id="app-startup-error" class="error-state startup-error hidden" role="alert">
+        <span translate="no" class="material-symbols-rounded notranslate error-icon" aria-hidden="true">error</span>
+        <p>Couldn't start GameTracker.</p>
+        <a class="btn btn-secondary" href="">Reload</a>
+    </div>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/icon-512.png" alt="" class="logo-image">
+                <div class="logo-text-container">
+                    <h1 class="app-title">GameTracker</h1>
+                    <span class="app-subtitle"><a class="app-subtitle-link" href="https://bifflo.com" target="_blank" rel="noopener">by Bifflo</a></span>
+                </div>
+            </div>
+            <nav class="nav-links" aria-label="Sidebar navigation">
+                <button type="button" class="nav-btn active" data-section="library" aria-current="page">
+                    <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">newsstand</span>
+                    <span>Library</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-section="wishlist">
+                    <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">bookmark</span>
+                    <span>Wishlist</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-section="discover">
+                    <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">explore</span>
+                    <span>Discover</span>
+                </button>
+
+                <button type="button" class="nav-btn" data-section="settings" id="btn-settings-sidebar">
+                    <span class="nav-icon-wrapper">
+                        <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">settings</span>
+                        <span class="notification-dot hidden" aria-hidden="true"></span>
+                    </span>
+                    <span>Settings</span>
+                    <span class="backup-nav-status visually-hidden hidden">Backup recommended</span>
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content" tabindex="-1">
+
+            <section id="section-library" class="screen-section active">
+                <div class="screen-header">
+                    <div class="header-top-row">
+                        <h2>Library</h2>
+                        <button type="button" class="btn btn-secondary search-toggle-btn" id="library-search-toggle-btn" aria-label="Show library search">
+                            <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">search</span>
+                        </button>
+                        <div class="search-bar-wrapper-relative" id="library-search-bar-container">
+                            <div class="search-bar-wrapper">
+                                <span translate="no" class="material-symbols-rounded notranslate search-icon" aria-hidden="true">search</span>
+                                <input type="search" id="library-search-input" placeholder="Search library..." aria-label="Search library" autocomplete="off">
+                                <button type="button" id="library-search-clear-btn" class="icon-btn hidden" aria-label="Clear library search">
+                                    <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">close</span>
+                                </button>
+                            </div>
+                            <div id="library-search-suggestions" class="search-suggestions-dropdown hidden"></div>
+                        </div>
+                    </div>
+                    <div class="tab-row" role="tablist" aria-label="Library sections">
+                        <button type="button" class="tab-btn hidden" id="library-playing-tab" data-tab="playing" role="tab" aria-selected="false" aria-controls="library-tab-panel" tabindex="-1">Playing</button>
+                        <button type="button" class="tab-btn active" id="library-backlog-tab" data-tab="backlog" role="tab" aria-selected="true" aria-controls="library-tab-panel">Backlog</button>
+                        <button type="button" class="tab-btn" id="library-beaten-tab" data-tab="beaten" role="tab" aria-selected="false" aria-controls="library-tab-panel" tabindex="-1">Beaten</button>
+                        <button type="button" class="tab-btn hidden" id="library-hidden-tab" data-tab="hidden" role="tab" aria-selected="false" aria-controls="library-tab-panel" tabindex="-1">Hidden</button>
+                        <div class="tab-indicator" aria-hidden="true"></div>
+                    </div>
+                </div>
+                <div class="tab-swipe-viewport" data-tab-swipe-viewport>
+                    <div class="tab-swipe-track" data-tab-swipe-track>
+                        <div class="tab-swipe-pane" id="library-tab-panel" data-tab-swipe-current role="tabpanel" aria-labelledby="library-backlog-tab">
+                            <div id="beaten-filter-rows" class="beaten-filter-rows hidden">
+                                <div id="beaten-filters" class="filter-row hidden" data-playthrough-filter="date" role="group" aria-label="Playthrough date filters"></div>
+                                <div id="beaten-platform-filters" class="filter-row hidden" data-playthrough-filter="platform" role="group" aria-label="Playthrough platform filters"></div>
+                            </div>
+                            <div class="games-grid-container">
+                                <div id="library-grid" class="games-grid"></div>
+                                <div id="library-empty" class="empty-state hidden">
+                                    <span translate="no" class="material-symbols-rounded notranslate empty-icon" aria-hidden="true">sports_esports</span>
+                                    <p>No games here yet.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-wishlist" class="screen-section">
+                <div class="screen-header">
+                    <div class="header-top-row">
+                        <h2>Wishlist</h2>
+                        <button type="button" class="btn btn-secondary search-toggle-btn" id="wishlist-search-toggle-btn" aria-label="Show wishlist search">
+                            <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">search</span>
+                        </button>
+                        <div class="search-bar-wrapper-relative" id="wishlist-search-bar-container">
+                            <div class="search-bar-wrapper">
+                                <span translate="no" class="material-symbols-rounded notranslate search-icon" aria-hidden="true">search</span>
+                                <input type="search" id="wishlist-search-input" placeholder="Search wishlist..." aria-label="Search wishlist" autocomplete="off">
+                                <button type="button" id="wishlist-search-clear-btn" class="icon-btn hidden" aria-label="Clear wishlist search">
+                                    <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">close</span>
+                                </button>
+                            </div>
+                            <div id="wishlist-search-suggestions" class="search-suggestions-dropdown hidden"></div>
+                        </div>
+                    </div>
+                    <div class="tab-row" role="tablist" aria-label="Wishlist sections">
+                        <button type="button" class="tab-btn active" id="wishlist-upcoming-tab" data-tab="upcoming" role="tab" aria-selected="true" aria-controls="wishlist-tab-panel">Upcoming</button>
+                        <button type="button" class="tab-btn" id="wishlist-released-tab" data-tab="released" role="tab" aria-selected="false" aria-controls="wishlist-tab-panel" tabindex="-1">Released</button>
+                        <div class="tab-indicator" aria-hidden="true"></div>
+                    </div>
+                </div>
+                <div class="tab-swipe-viewport" data-tab-swipe-viewport>
+                    <div class="tab-swipe-track" data-tab-swipe-track>
+                        <div class="tab-swipe-pane" id="wishlist-tab-panel" data-tab-swipe-current role="tabpanel" aria-labelledby="wishlist-upcoming-tab">
+                            <div class="games-grid-container">
+                                <div id="wishlist-grid" class="games-grid"></div>
+                                <div id="wishlist-empty" class="empty-state hidden">
+                                    <span translate="no" class="material-symbols-rounded notranslate empty-icon" aria-hidden="true">sports_esports</span>
+                                    <p>No games here yet.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-discover" class="screen-section">
+                <div class="screen-header">
+                    <div class="header-top-row">
+                        <h2>Discover</h2>
+                        <button type="button" class="btn btn-secondary search-toggle-btn" id="discover-search-toggle-btn" aria-label="Show game search">
+                            <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">search</span>
+                        </button>
+                        <div class="search-bar-wrapper-relative" id="discover-search-bar-container">
+                            <div class="search-bar-wrapper">
+                                <span translate="no" class="material-symbols-rounded notranslate search-icon" aria-hidden="true">search</span>
+                                <input type="search" id="discover-search-input" placeholder="Search games to add..." aria-label="Search games" autocomplete="off">
+                                <button type="button" id="discover-search-clear-btn" class="icon-btn hidden" aria-label="Clear game search">
+                                    <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">close</span>
+                                </button>
+                                <button type="button" id="discover-search-btn" class="btn btn-primary" aria-label="Search">
+                                    <span>Search</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-row" id="discover-tabs" role="tablist" aria-label="Discover sections">
+                        <button type="button" class="tab-btn active" id="discover-hits-tab" data-tab="hits" role="tab" aria-selected="true" aria-controls="discover-tab-panel">Recent Hits</button>
+                        <button type="button" class="tab-btn" id="discover-anticipated-tab" data-tab="anticipated" role="tab" aria-selected="false" aria-controls="discover-tab-panel" tabindex="-1">Most Anticipated</button>
+                        <button type="button" class="tab-btn" id="discover-popular-tab" data-tab="popular" role="tab" aria-selected="false" aria-controls="discover-tab-panel" tabindex="-1">All-Time Popular</button>
+                        <div class="tab-indicator" aria-hidden="true"></div>
+                    </div>
+                </div>
+                <div class="tab-swipe-viewport" data-tab-swipe-viewport>
+                    <div class="tab-swipe-track" data-tab-swipe-track>
+                        <div class="tab-swipe-pane" id="discover-tab-panel" data-tab-swipe-current role="tabpanel" aria-labelledby="discover-hits-tab">
+                            <div class="games-grid-container">
+                                <div id="discover-loading" class="games-grid hidden">
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                    <div class="game-card skeleton-card"><div class="card-img-wrapper skeleton-shimmer"></div></div>
+                                </div>
+                                <div id="discover-grid" class="games-grid"></div>
+                                <div id="discover-load-more-container" class="tab-swipe-load-more hidden">
+                                    <button type="button" id="btn-discover-load-more" class="btn btn-secondary">Load More</button>
+                                </div>
+
+                                <div id="discover-empty" class="empty-state hidden">
+                                    <span translate="no" class="material-symbols-rounded notranslate empty-icon" aria-hidden="true">sports_esports</span>
+                                    <p>No games found.</p>
+                                    <button type="button" class="btn btn-secondary hidden" id="btn-open-manual-game-dialog">
+                                        <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">add_circle</span>
+                                        <span>Add Game Manually</span>
+                                    </button>
+                                </div>
+
+                                <div id="discover-error" class="error-state hidden">
+                                    <span translate="no" class="material-symbols-rounded notranslate error-icon" aria-hidden="true">error</span>
+                                    <p id="discover-error-msg">Couldn't load games.</p>
+                                    <button type="button" class="btn btn-secondary" id="btn-retry-discover">Try Again</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-settings" class="screen-section">
+                <div class="screen-header">
+                    <div class="header-top-row">
+                        <h2>Settings</h2>
+                    </div>
+                    <div class="tab-row" role="tablist" aria-label="Settings sections">
+                        <button type="button" class="tab-btn active" id="settings-general-tab" data-tab="general" role="tab" aria-selected="true" aria-controls="settings-general-panel">General</button>
+                        <button type="button" class="tab-btn" id="settings-about-tab" data-tab="about" role="tab" aria-selected="false" aria-controls="settings-about-panel" tabindex="-1">About</button>
+                        <div class="tab-indicator" aria-hidden="true"></div>
+                    </div>
+                </div>
+                <div class="settings-body">
+                    <div class="tab-swipe-viewport" data-tab-swipe-viewport>
+                        <div class="tab-swipe-track" data-tab-swipe-track>
+                            <div class="tab-swipe-pane" data-tab-swipe-current>
+                                <div id="settings-general-panel" class="settings-panel" role="tabpanel" aria-labelledby="settings-general-tab">
+                                    <div id="backup-alert-banner" class="backup-alert-banner hidden">
+                                        <span translate="no" class="material-symbols-rounded notranslate alert-icon" aria-hidden="true">warning</span>
+                                        <div class="alert-content">
+                                            <span class="alert-title">Backup Recommended</span>
+                                            <span class="alert-desc" id="backup-alert-desc">Since your last backup, you added games and playthroughs. Save a new backup to secure these and any other recent changes.</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="settings-section">
+                                        <h4>Backup &amp; Restore</h4>
+                                        <p class="settings-hint">Your tracked games and associated data live entirely in browser storage. Save a backup regularly to keep your data safe.</p>
+
+                                        <div class="backup-actions">
+                                            <button type="button" class="btn btn-secondary btn-icon-full" id="btn-save-backup" disabled>
+                                                <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">download</span>
+                                                <span id="save-backup-btn-text">Nothing to Back Up</span>
+                                            </button>
+                                            <button type="button" class="btn btn-secondary btn-icon-full" id="btn-restore-backup">
+                                                <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">settings_backup_restore</span>
+                                                <span>Restore from Backup</span>
+                                            </button>
+                                            <input type="file" id="restore-backup-file" accept=".txt" class="hidden" aria-label="Choose a GameTracker backup">
+                                        </div>
+                                    </div>
+
+                                    <div class="settings-section">
+                                        <h4>Platform Filters</h4>
+                                        <p class="settings-hint">Filter Discover feeds to specific platforms. Leave all unselected to show everything.</p>
+
+                                        <div class="platform-chips-container">
+                                            <div class="platform-chips-row">
+                                                <label class="discover-platform-chip">
+                                                    <input type="checkbox" name="discover_platform" value="pc_windows">
+                                                    <span class="chip-label">PC (Windows)</span>
+                                                </label>
+                                                <label class="discover-platform-chip">
+                                                    <input type="checkbox" name="discover_platform" value="mac">
+                                                    <span class="chip-label">Mac</span>
+                                                </label>
+                                                <label class="discover-platform-chip">
+                                                    <input type="checkbox" name="discover_platform" value="linux">
+                                                    <span class="chip-label">Linux</span>
+                                                </label>
+                                            </div>
+                                            <div class="platform-chips-row">
+                                                <label class="discover-platform-chip">
+                                                    <input type="checkbox" name="discover_platform" value="ps5">
+                                                    <span class="chip-label">PlayStation 5</span>
+                                                </label>
+                                                <label class="discover-platform-chip">
+                                                    <input type="checkbox" name="discover_platform" value="ps4">
+                                                    <span class="chip-label">PlayStation 4</span>
+                                                </label>
+                                            </div>
+                                            <div class="platform-chips-row">
+                                                <label class="discover-platform-chip">
+                                                    <input type="checkbox" name="discover_platform" value="xbox_series">
+                                                    <span class="chip-label">Xbox Series X|S</span>
+                                                </label>
+                                                <label class="discover-platform-chip">
+                                                    <input type="checkbox" name="discover_platform" value="xbox_one">
+                                                    <span class="chip-label">Xbox One</span>
+                                                </label>
+                                            </div>
+                                            <div class="platform-chips-row">
+                                                <label class="discover-platform-chip">
+                                                    <input type="checkbox" name="discover_platform" value="switch2">
+                                                    <span class="chip-label">Nintendo Switch 2</span>
+                                                </label>
+                                                <label class="discover-platform-chip">
+                                                    <input type="checkbox" name="discover_platform" value="switch">
+                                                    <span class="chip-label">Nintendo Switch</span>
+                                                </label>
+                                            </div>
+                                            <div class="platform-chips-row">
+                                                <label class="discover-platform-chip">
+                                                    <input type="checkbox" name="discover_platform" value="android">
+                                                    <span class="chip-label">Android</span>
+                                                </label>
+                                                <label class="discover-platform-chip">
+                                                    <input type="checkbox" name="discover_platform" value="ios">
+                                                    <span class="chip-label">iOS</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="settings-section">
+                                        <h4>Refresh Game Data</h4>
+                                        <p class="settings-hint">Game details update automatically, but changes may take time to appear. If information is missing or outdated, force a refresh here.</p>
+
+                                        <div class="backup-actions">
+                                            <button type="button" class="btn btn-secondary btn-icon-full" id="btn-refresh-game-data">
+                                                <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">sync</span>
+                                                <span id="refresh-game-data-btn-text">Refresh Game Data</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="settings-section danger-zone">
+                                        <h4>Danger Zone</h4>
+                                        <p class="settings-hint">Deletes all local data, including games, playthroughs, notes, and settings. This cannot be undone! Make sure you've saved a backup.</p>
+                                        <button type="button" class="btn btn-danger btn-icon-full" id="btn-delete-all-data">
+                                            <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">delete_forever</span>
+                                            <span>Delete All Data</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div id="settings-about-panel" class="settings-panel hidden" role="tabpanel" aria-labelledby="settings-about-tab" aria-hidden="true">
+                                    <div class="settings-section">
+                                        <h4>About GameTracker</h4>
+                                        <p class="settings-hint"><a href="https://bifflo.com/gametracker" target="_blank" rel="noopener">GameTracker</a> is a lightweight, private, local-first, and 100% free game tracker. Built by indie solo builder <a href="https://bifflo.com" target="_blank" rel="noopener">Bifflo</a>. Say hello, report bugs, or send feedback to <a href="mailto:hey@bifflo.com">hey@bifflo.com</a>.</p>
+                                        <p class="settings-hint"><a href="https://github.com/itsbifflo/gametracker" target="_blank" rel="noopener">Open source</a> under AGPL-3.0.</p>
+                                        <p class="settings-hint">v<span id="app-version" aria-live="polite">Loading...</span>&nbsp;&nbsp;|&nbsp;&nbsp;&copy; <span id="copyright-year"></span> Bifflo</p>
+                                    </div>
+
+                                    <hr class="settings-divider">
+
+                                    <div class="settings-section">
+                                        <h4>Disclaimer</h4>
+                                        <p class="settings-hint">GameTracker is provided "as is" without guarantees. I am not liable for data loss; please keep your own backups. Third-party data may be inaccurate or unavailable.</p>
+                                    </div>
+
+                                    <div class="settings-section">
+                                        <h4>Privacy Policy</h4>
+                                        <p class="settings-hint"><strong>Your Data:</strong> Your library, playthroughs, notes, and settings are stored locally in your browser. GameTracker has no user accounts. You can delete this data via app or browser settings.</p>
+                                        <p class="settings-hint" id="cloudflare-hosting-privacy" hidden><strong>Hosting &amp; Analytics (Cloudflare):</strong> The app is hosted by Cloudflare and uses cookieless Cloudflare analytics to measure aggregate usage, performance, and feature interactions. (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy</a>)</p>
+                                        <p class="settings-hint" id="game-data-privacy"><strong>Game Data (IGDB/Twitch):</strong> Discover requests and search queries are sent to these services to fetch game metadata and images. (<a href="https://www.twitch.tv/p/en/legal/privacy-notice/" target="_blank" rel="noopener">Twitch Privacy</a>)</p>
+                                        <p class="settings-hint"><strong>Trailers (YouTube/Google):</strong> Loading embedded game trailers shares technical information with YouTube/Google. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy</a>)</p>
+                                    </div>
+
+                                    <div class="settings-section">
+                                        <h4>Licenses &amp; Attribution</h4>
+                                        <p class="settings-hint"><strong>Fonts:</strong> Outfit (<a href="https://raw.githubusercontent.com/google/fonts/main/ofl/outfit/OFL.txt" target="_blank" rel="noopener">OFL 1.1</a>), Material Symbols (<a href="https://www.apache.org/licenses/LICENSE-2.0.txt" target="_blank" rel="noopener">Apache 2.0</a>).</p>
+                                        <p class="settings-hint"><strong>Game Metadata:</strong> Powered by <a href="https://www.igdb.com/" target="_blank" rel="noopener">IGDB</a>.</p>
+                                        <p class="settings-hint"><strong>Assets:</strong> Game names, artwork, videos, and trademarks belong to their respective owners.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav" aria-label="Bottom navigation">
+            <button type="button" class="bottom-nav-btn active" data-section="library" aria-current="page">
+                <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">newsstand</span>
+                <span>Library</span>
+            </button>
+
+            <button type="button" class="bottom-nav-btn" data-section="wishlist">
+                <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">bookmark</span>
+                <span>Wishlist</span>
+            </button>
+
+            <button type="button" class="bottom-nav-btn" data-section="discover">
+                <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">explore</span>
+                <span>Discover</span>
+            </button>
+
+            <button type="button" class="bottom-nav-btn" data-section="settings">
+                <span class="nav-icon-wrapper">
+                    <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">settings</span>
+                    <span class="notification-dot hidden" aria-hidden="true"></span>
+                </span>
+                <span>Settings</span>
+                <span class="backup-nav-status visually-hidden hidden">Backup recommended</span>
+            </button>
+        </nav>
+
+        <button type="button" id="add-game-fab" class="btn btn-primary add-game-fab hidden" aria-label="Add Game">
+            <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">add</span>
+            <span>Add Game</span>
+        </button>
+    </div>
+
+    <div id="modal-game-details" class="modal-backdrop hidden">
+        <div class="modal-card detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+            <button type="button" class="btn btn-secondary modal-close-btn" id="btn-close-details" aria-label="Close game details">
+                <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">close</span>
+            </button>
+
+            <div class="detail-scrollable-content" id="detail-scrollable-content" tabindex="-1">
+                <div class="detail-hero" id="detail-hero-banner">
+                    <div class="hero-overlay"></div>
+                    <div class="detail-hero-badge-container" id="detail-hero-badge-container"></div>
+                </div>
+
+                <div class="detail-body">
+                    <div class="detail-header-info">
+                        <div id="detail-cover-container" class="detail-cover-container"></div>
+                        <div class="detail-header-text">
+                            <h3 id="detail-title">Game Title</h3>
+                            <p id="detail-developer" class="detail-meta-text hidden">TBD</p>
+                            <p id="detail-release" class="detail-meta-text">TBD</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-section library-actions-wrapper">
+                        <div class="library-toggle-section">
+                            <button type="button" id="btn-library-toggle" class="btn btn-primary">
+                                <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">add_circle</span>
+                                <span>Add to Library</span>
+                            </button>
+                            <button type="button" id="btn-wishlist-toggle" class="btn btn-secondary" title="Add to Wishlist" aria-label="Add to Wishlist">
+                                <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">bookmark_add</span>
+                            </button>
+                        </div>
+
+                        <div class="library-options-section hidden" id="library-options-section">
+                            <button type="button" id="btn-play-toggle" class="btn btn-secondary" title="Start Playing" aria-label="Start Playing">
+                                <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">play_arrow</span>
+                            </button>
+                            <button type="button" id="btn-hide-toggle" class="btn btn-secondary" title="Hide Game" aria-label="Hide Game">
+                                <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">visibility_off</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="detail-section" id="playthroughs-section">
+                        <div class="section-title-row">
+                            <h4>Playthrough History</h4>
+                        </div>
+
+                        <ul id="playthroughs-list" class="playthroughs-list"></ul>
+
+                        <form id="form-add-playthrough" class="inline-playthrough-form hidden" novalidate>
+                            <div class="form-row">
+                                <div class="form-group flex-1 playthrough-field-group">
+                                    <div class="playthrough-form-label-row">
+                                        <label for="playthrough-platform">Platform</label>
+                                    </div>
+                                    <div class="select-wrapper">
+                                        <select id="playthrough-platform" required></select>
+                                        <span translate="no" class="material-symbols-rounded notranslate select-arrow" aria-hidden="true">expand_more</span>
+                                    </div>
+                                </div>
+                                <div class="form-group flex-1 playthrough-field-group playthrough-date-group">
+                                    <div class="playthrough-form-label-row">
+                                        <span class="form-label" id="playthrough-date-label">Finish Date</span>
+                                    </div>
+                                    <div class="date-input-wrapper">
+                                        <input type="date" id="playthrough-date" aria-labelledby="playthrough-date-label">
+                                        <div class="date-field-display" aria-hidden="true">
+                                            <span class="date-field-value" id="playthrough-date-display">No Date</span>
+                                            <span translate="no" class="material-symbols-rounded notranslate date-icon" aria-hidden="true">calendar_today</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="playthrough-date-action hidden" id="btn-playthrough-no-date" aria-controls="playthrough-date">No Date?</button>
+                                </div>
+                            </div>
+                            <div class="dialog-actions">
+                                <button type="button" class="btn btn-secondary flex-1" id="btn-cancel-playthrough">
+                                    <span>Cancel</span>
+                                </button>
+                                <button type="submit" class="btn btn-primary flex-1">
+                                    <span>Save</span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <button type="button" class="btn btn-primary w-100" id="btn-add-playthrough">
+                            <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">add_task</span>
+                            <span>Log Playthrough</span>
+                        </button>
+                    </div>
+
+                    <div class="detail-section hidden" id="detail-notes-section">
+                        <div class="section-title-row">
+                            <h4 id="detail-notes-title">Notes</h4>
+                            <span id="notes-char-counter" class="notes-char-counter hidden">0 / 2000</span>
+                        </div>
+                        <div class="notes-container">
+                            <div id="notes-view-mode" class="hidden">
+                                <p id="notes-display-text" class="notes-display-text"></p>
+                                <button type="button" class="btn btn-secondary w-100" id="btn-edit-notes">
+                                    <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">edit_square</span>
+                                    <span>Edit Note</span>
+                                </button>
+                            </div>
+
+                            <div id="notes-empty-mode" class="hidden">
+                                <button type="button" class="btn btn-secondary w-100" id="btn-add-notes">
+                                    <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">edit_square</span>
+                                    <span>Add Note</span>
+                                </button>
+                            </div>
+
+                            <div id="notes-edit-mode" class="hidden">
+                                <div class="textarea-wrapper-relative">
+                                    <div class="textarea-wrapper">
+                                        <textarea id="detail-notes-input" placeholder="Add notes or searchable #tags..." aria-labelledby="detail-notes-title" rows="5" maxlength="2000"></textarea>
+                                    </div>
+                                    <div id="notes-search-suggestions" class="search-suggestions-dropdown hidden"></div>
+                                </div>
+                                <div class="notes-actions">
+                                    <div class="dialog-actions">
+                                        <button type="button" class="btn btn-secondary flex-1" id="btn-cancel-notes">
+                                            <span>Cancel</span>
+                                        </button>
+                                        <button type="button" class="btn btn-primary flex-1" id="btn-save-notes">
+                                            <span>Save</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section hidden" id="detail-trailer-section">
+                        <h4>Trailer</h4>
+                        <div class="trailer-container">
+                            <iframe id="detail-trailer-iframe" title="Game trailer" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            <div class="trailer-poster" aria-hidden="true">
+                                <img class="trailer-poster-image" alt="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section hidden" id="detail-ratings-section">
+                        <h4>Ratings</h4>
+                        <div class="ratings-row">
+                            <div class="rating-item">
+                                <span class="rating-value" id="detail-user-rating">N/A</span>
+                                <span class="rating-label">Users</span>
+                            </div>
+                            <div class="rating-item">
+                                <span class="rating-value" id="detail-critic-rating">N/A</span>
+                                <span class="rating-label">Critics</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section hidden" id="detail-platforms-section">
+                        <h4>Platforms</h4>
+                        <div id="detail-platforms" class="platforms-container"></div>
+                    </div>
+
+                    <div class="detail-section" id="detail-about-section">
+                        <h4>About</h4>
+                        <p id="detail-summary" class="detail-summary-text">No description available.</p>
+                    </div>
+
+                    <div class="detail-section hidden" id="detail-links-section">
+                        <h4>Links</h4>
+                        <div class="store-links-container" id="detail-store-links"></div>
+                    </div>
+
+                    <div class="detail-section hidden" id="detail-genres-section">
+                        <h4>Genres</h4>
+                        <div id="detail-genres" class="genres-container"></div>
+                    </div>
+
+                    <div class="detail-section hidden" id="detail-themes-section">
+                        <h4>Themes</h4>
+                        <div id="detail-themes" class="themes-container"></div>
+                    </div>
+
+                    <div class="detail-section hidden" id="detail-game-modes-section">
+                        <h4>Game Modes</h4>
+                        <div id="detail-game-modes" class="game-modes-container"></div>
+                    </div>
+
+                    <div class="detail-section hidden" id="detail-dlcs-section">
+                        <h4>DLCs &amp; Expansions</h4>
+                        <div class="dlcs-slider-container">
+                            <div class="dlcs-slider" id="detail-dlcs-slider"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="manual-game-dialog-backdrop" class="modal-backdrop dialog-backdrop-center hidden">
+        <div class="custom-dialog-card manual-game-dialog-card" role="dialog" aria-modal="true" aria-labelledby="manual-game-dialog-title">
+            <div class="custom-dialog-icon-container">
+                <span translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">add_circle</span>
+            </div>
+            <h3 id="manual-game-dialog-title">Add Game Manually</h3>
+            <form id="form-add-manual-game" novalidate>
+                <div class="form-group">
+                    <span class="form-label" id="manual-game-title-label">Game Title</span>
+                    <input type="text" id="manual-game-title" aria-labelledby="manual-game-title-label" maxlength="80" autocomplete="off" required>
+                </div>
+                <div class="custom-dialog-actions">
+                    <button type="button" id="btn-cancel-manual-game" class="btn btn-secondary">
+                        <span>Cancel</span>
+                    </button>
+                    <button type="submit" id="btn-add-manual-game" class="btn btn-primary" disabled>
+                        <span>Add</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="custom-dialog-backdrop" class="modal-backdrop dialog-backdrop-center hidden">
+        <div class="custom-dialog-card" id="custom-dialog-card" role="dialog" aria-modal="true" aria-labelledby="custom-dialog-title" aria-describedby="custom-dialog-message">
+            <div class="custom-dialog-icon-container" id="custom-dialog-icon-container">
+                <span id="custom-dialog-icon" translate="no" class="material-symbols-rounded notranslate" aria-hidden="true">info</span>
+            </div>
+            <h3 id="custom-dialog-title">Notification</h3>
+            <p id="custom-dialog-message">Message text goes here.</p>
+            <div class="custom-dialog-actions" id="custom-dialog-actions">
+                <button type="button" id="btn-custom-dialog-cancel" class="btn btn-secondary">
+                    <span>Cancel</span>
+                </button>
+                <button type="button" id="btn-custom-dialog-confirm" class="btn btn-primary">
+                    <span>Confirm</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" id="app-module" src="js/app.js"></script>
+</body>
+</html>

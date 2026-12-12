@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gametracker",
+  "compatibility_date": "2026-08-14",
+  "workers_dev": false,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./.cloudflare-dist",
+    "html_handling": "drop-trailing-slash"
+  }
+}

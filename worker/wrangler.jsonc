@@ -1,0 +1,48 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "gametracker-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-08",
+  "compatibility_flags": ["enable_request_signal"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "gametracker.bifflo.com/api/*",
+      "zone_name": "bifflo.com"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://gametracker.bifflo.com,http://localhost:5500,http://127.0.0.1:5500,http://localhost:8000,http://127.0.0.1:8000",
+    "PREVIEW_WORKER_HOST": "gametracker.bifflo.workers.dev"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "IGDB_COORDINATOR",
+        "class_name": "IgdbGatewayCoordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "IgdbGatewayCoordinator"
+      ]
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "CLIENT_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    }
+  ]
+}

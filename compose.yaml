@@ -1,0 +1,16 @@
+services:
+  gametracker:
+    image: ghcr.io/itsbifflo/gametracker:${GAMETRACKER_IMAGE_TAG:-latest}
+    env_file:
+      - .env
+    ports:
+      - "${GAMETRACKER_HTTP_PORT:-8080}:8080"
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
